@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Array</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 form-wrapper text-center">
+            
+            <h2 class="mb-4 text-primary">Sort Array (Ascending)</h2>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Enter numbers (separated by commas):</label>
+                <input type="text" id="numArray" class="form-control" placeholder="e.g. 100, 2, 45, 10" required>
+            </div>
+            
+            <button class="btn btn-primary w-100 fw-bold mb-4" onclick="sortAscending()">Sort Numbers</button>
+
+            <!-- Display Area -->
+            <h4 id="resultText" class="text-success fw-bold border p-2" style="display: none;"></h4>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function sortAscending() {
+        let rawInput = document.getElementById('numArray').value;
+        let resultBox = document.getElementById('resultText');
+
+        if (rawInput.trim() === "") {
+            alert("Please enter some numbers!");
+            return;
+        }
+
+        // 1. Split the string into an array of strings
+        let strArr = rawInput.split(',');
+        let numArr = [];
+
+        // 2. Convert every string into a real number and push it to a new array
+        for (let i = 0; i < strArr.length; i++) {
+            let num = parseFloat(strArr[i]);
+            if (!isNaN(num)) {
+                numArr.push(num);
+            }
+        }
+
+        // 3. THE TRICK: You MUST use a compare function to sort numbers properly
+        numArr.sort(function(a, b) {
+            return a - b;
+        });
+
+        // 4. Display the sorted array
+        resultBox.innerText = "Sorted Array: " + numArr.join(', ');
+        resultBox.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

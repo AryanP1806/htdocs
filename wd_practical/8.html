@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation Form</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 form-wrapper">
+            
+            <h2 class="text-center mb-4 text-primary">Register Account</h2>
+            
+            <form action="#" method="POST" onsubmit="return validateEmail()">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Name</label>
+                    <input type="text" class="form-control" id="userName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <!-- Type is kept as 'text' here so HTML5 doesn't auto-validate before our JS runs -->
+                    <input type="text" class="form-control" id="userEmail" placeholder="example@domain.com" required>
+                    <div id="emailError" class="text-danger mt-1" style="display: none;">Please enter a valid email address!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Gender</label>
+                    <select class="form-select" id="gender" required>
+                        <option value="" selected disabled>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label fw-bold">City</label>
+                        <input type="text" class="form-control" id="city" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label fw-bold">State</label>
+                        <input type="text" class="form-control" id="state" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-bold">Register</button>
+                
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function validateEmail() {
+        let emailInput = document.getElementById('userEmail').value;
+        let errorMsg = document.getElementById('emailError');
+        
+        // RegEx breakdown: 
+        // ^\S+ means start with 1 or more non-whitespace characters
+        // @ means it must have an @ symbol
+        // \S+ means 1 or more non-whitespace characters after the @
+        // \. means a literal dot
+        // \S+$ means end with 1 or more non-whitespace characters
+        let emailPattern = /^\S+@\S+\.\S+$/;
+
+        if (!emailPattern.test(emailInput)) {
+            errorMsg.style.display = "block";
+            return false; 
+        }
+
+        errorMsg.style.display = "none";
+        alert("Registration Successful!");
+        return true;
+    }
+</script>
+
+</body>
+</html>

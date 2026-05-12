@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 form-wrapper text-center">
+            
+            <h2 class="mb-4 text-primary">Interest Calculator</h2>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Principal Amount (₹):</label>
+                <input type="number" id="principal" class="form-control" placeholder="e.g. 10000">
+            </div>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Rate of Interest (%):</label>
+                <input type="number" id="rate" class="form-control" placeholder="e.g. 5">
+            </div>
+
+            <div class="mb-4 text-start">
+                <label class="form-label fw-bold">Time (Years):</label>
+                <input type="number" id="time" class="form-control" placeholder="e.g. 2">
+            </div>
+
+            <button class="btn btn-primary w-100 fw-bold mb-4" onclick="calculateSI()">Calculate</button>
+
+            <!-- Display Area -->
+            <h4 id="resultText" class="text-success fw-bold border p-2" style="display: none;"></h4>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateSI() {
+        // 1. Grab the inputs and convert them to decimals
+        let p = parseFloat(document.getElementById('principal').value);
+        let r = parseFloat(document.getElementById('rate').value);
+        let t = parseFloat(document.getElementById('time').value);
+        let resultBox = document.getElementById('resultText');
+
+        // 2. Validate that none of the inputs are empty
+        if (isNaN(p) || isNaN(r) || isNaN(t)) {
+            resultBox.innerText = "Please fill in all fields correctly.";
+            resultBox.className = "text-danger fw-bold border p-2";
+            resultBox.style.display = "block";
+            return; // Stop the function
+        }
+
+        // 3. The actual formula from the prompt
+        let interest = (p * r * t) / 100;
+        let totalAmount = p + interest;
+
+        // 4. Display the result
+        resultBox.innerHTML = "Interest Earned: ₹" + interest.toFixed(2) + "<br>Total Amount: ₹" + totalAmount.toFixed(2);
+        resultBox.className = "text-success fw-bold border p-2";
+        resultBox.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

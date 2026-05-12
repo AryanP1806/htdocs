@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sum of Array</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 form-wrapper text-center">
+            
+            <h2 class="mb-4 text-primary">Sum of Array</h2>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Enter numbers (separated by commas):</label>
+                <input type="text" id="numArray" class="form-control" placeholder="e.g. 10, 20, 30.5, 40" required>
+            </div>
+            
+            <button class="btn btn-primary w-100 fw-bold mb-4" onclick="calculateSum()">Calculate Sum</button>
+
+            <!-- Display Area -->
+            <h4 id="resultText" class="text-success fw-bold border p-2" style="display: none;"></h4>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateSum() {
+        // 1. Grab the raw text input
+        let rawInput = document.getElementById('numArray').value;
+        let resultBox = document.getElementById('resultText');
+
+        if (rawInput.trim() === "") {
+            alert("Please enter some numbers!");
+            return;
+        }
+
+        // 2. The Cheat Code: convert the comma-separated string into a real array
+        let arr = rawInput.split(',');
+
+        // 3. Create a bucket to hold our total, starting at exactly zero
+        let sum = 0;
+
+        // 4. Loop through every single item in the array
+        for (let i = 0; i < arr.length; i++) {
+            
+            // Convert the current text item into a decimal number
+            let currentNumber = parseFloat(arr[i]);
+            
+            // 5. The Core Logic: Add the current number to our running total
+            // Validation check: Only add it if it's actually a valid number
+            if (!isNaN(currentNumber)) {
+                sum = sum + currentNumber;
+            }
+        }
+
+        // 6. Display the final calculated result
+        resultBox.innerText = "The total sum is: " + sum;
+        resultBox.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

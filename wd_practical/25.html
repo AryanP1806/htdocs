@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Table</title>
+    <style>
+        /* General Setup */
+        body { font-family: 'Times New Roman', Times, serif; margin: 20px; }
+        
+        /* Header Formatting */
+        .header-text { text-align: center; margin-bottom: 20px; }
+        .header-text h6 { margin: 5px 0; font-size: 12px; font-weight: bold; }
+        .header-text h2 { margin: 5px 0; font-size: 22px; font-weight: bold; }
+        .header-text h4 { margin: 5px 0; font-size: 16px; font-weight: bold; }
+        .header-text h3 { margin: 15px 0 5px 0; font-size: 18px; text-decoration: underline; font-weight: bold;}
+        
+        /* Sub-header (Class, AY, SEM) */
+        .info-row { display: flex; justify-content: space-around; font-weight: bold; font-size: 16px; margin-bottom: 5px; }
+        
+        /* Table Styling */
+        table.timetable { 
+            width: 100%; 
+            border-collapse: collapse; 
+            text-align: center; 
+            font-family: Arial, sans-serif; 
+            font-size: 12px; 
+        }
+        .timetable th, .timetable td { 
+            border: 1px solid #000; 
+            padding: 8px 4px; 
+        }
+        
+        /* Colors */
+        .bg-green { background-color: #4CAF50; font-weight: bold; }
+        .bg-pink { background-color: #E066FF; } /* Magenta/Pink */
+        .bg-yellow { background-color: #FFFF33; }
+        .bg-cyan { background-color: #66FFFF; }
+        .bg-gray { background-color: #D3D3D3; font-weight: bold; }
+        .fw-bold { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header-text">
+        <h6>SHALAKA FOUNDATION'S</h6>
+        <h2>KEYSTONE SCHOOL OF ENGINEERING</h2>
+        <h4>DEPARTMENT OF COMPUTER ENGINEERING</h4>
+        <h3>TIME TABLE</h3>
+    </div>
+
+    <div class="info-row">
+        <span>Class: TE-B</span>
+        <span>AY.: 2025-26</span>
+        <span>SEM: 6</span>
+    </div>
+
+    <table class="timetable">
+        
+        <tr class="bg-green">
+            <th>TIME/DAY</th>
+            <th>SAT (11/4/26)</th>
+            <th>SUN(12/04/2026)</th>
+            <th>MON(13/04/2026)</th>
+            <th>TUES(14/04/2026)</th>
+            <th>WED(15/04/206)</th>
+            <th>THU(16/04/2026)</th>
+            <th>FRI(17/04/2026)</th>
+            <th>SAT(18/04/2026)</th>
+        </tr>
+
+        <tr>
+            <td class="fw-bold">9:00-10:00</td>
+            <td rowspan="2" class="fw-bold">AI-RP</td>
+            <td rowspan="2" class="fw-bold">DSBDA- SRD</td>
+            <td rowspan="2" class="fw-bold">AI-RP</td>
+            <td rowspan="2" class="fw-bold">AI-RP</td>
+            <td rowspan="2" class="fw-bold">AI-RP</td>
+            <td rowspan="2" class="fw-bold">AI-RP</td>
+            <td></td> <td rowspan="3" class="bg-pink fw-bold">WT-RM</td> 
+        </tr>
+
+        <tr>
+            <td class="fw-bold">10:00-11:00</td>
+            <td class="fw-bold">DSBDA- VK</td> </tr>
+
+        <tr>
+            <td class="fw-bold">11:15-12:15</td>
+            <td></td> <td></td> <td class="fw-bold">DSBDA- SRD</td> <td rowspan="2" class="bg-yellow fw-bold">DSBDA- TS</td> <td rowspan="2" class="bg-pink fw-bold">WT-RM</td> <td rowspan="2" class="bg-cyan fw-bold">CC-VS</td> <td></td> </tr>
+
+        <tr>
+            <td class="fw-bold">12:15-1:15</td>
+            <td rowspan="2" class="bg-pink fw-bold">WT-RM</td> <td class="fw-bold">DSBDA- SRD</td> <td class="fw-bold">DSBDA- SRD</td> <td rowspan="2" class="bg-cyan fw-bold">CC-VS</td> <td class="fw-bold">DSBDA- VK</td> </tr>
+
+        <tr>
+            <td class="fw-bold">1:15-2:15</td>
+            <td class="bg-yellow fw-bold">DSBDA- TS</td> <td class="bg-pink fw-bold">WT-RM</td> <td class="bg-cyan fw-bold">CC-VS</td> <td class="fw-bold">DSBDA- VK</td> <td class="bg-pink fw-bold">WT-RM</td> <td class="fw-bold">DSBDA-SRD</td> </tr>
+
+        <tr>
+            <td colspan="9" class="bg-gray py-2">LONG RECESS</td>
+        </tr>
+
+        <tr>
+            <td class="fw-bold">3:00-4:00</td>
+            <td rowspan="2" class="bg-pink fw-bold">WT-RM</td> <td rowspan="2" class="bg-yellow fw-bold">DSBDA- TS</td> <td class="bg-pink fw-bold">WT-RM</td> <td rowspan="2" class="bg-cyan fw-bold">CC-VS</td> <td class="fw-bold">DSBDA- VK</td> <td class="bg-pink fw-bold">WT-RM</td> <td rowspan="2" class="fw-bold">DSBDA-SRD</td> <td rowspan="2" class="fw-bold">DSBDA-SRD</td> </tr>
+
+        <tr>
+            <td class="fw-bold">4:00-5:00</td>
+            <td class="bg-cyan fw-bold">CC-VS</td> <td class="bg-pink fw-bold">WT-RM</td> <td class="fw-bold">DSBDA- VK</td> </tr>
+
+    </table>
+
+</body>
+</html>

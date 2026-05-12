@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Validation Form</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6 form-wrapper">
+            
+            <h2 class="text-center mb-4 text-primary">Register (18+ Only)</h2>
+            
+            <form action="#" method="POST" onsubmit="return validateAge()">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Name</label>
+                    <input type="text" class="form-control" id="userName" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" class="form-control" id="userEmail" required>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label fw-bold">City</label>
+                        <input type="text" class="form-control" id="city" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label fw-bold">State</label>
+                        <input type="text" class="form-control" id="state" required>
+                    </div>
+                </div>
+
+                <!-- New Age Field -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Age</label>
+                    <input type="number" class="form-control" id="userAge" placeholder="Enter your age" required>
+                    <!-- Error message hidden by default -->
+                    <div id="ageError" class="text-danger mt-1" style="display: none;">You must be older than 18 to register!</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 fw-bold">Register</button>
+                
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function validateAge() {
+        // 1. Grab the age and convert it to an integer
+        let age = parseInt(document.getElementById('userAge').value);
+        let errorMsg = document.getElementById('ageError');
+        
+        // 2. The core logic: check if age is 18 or less
+        if (age <= 18) {
+            // Show error and stop form submission
+            errorMsg.style.display = "block";
+            return false; 
+        }
+
+        // 3. If they are older than 18, hide error, show welcome, allow submission
+        errorMsg.style.display = "none";
+        alert("Welcome!");
+        return true;
+    }
+</script>
+
+</body>
+</html>

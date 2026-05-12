@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .form-wrapper { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1); 
+            margin-top: 50px; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 form-wrapper text-center">
+            
+            <h2 class="mb-4 text-primary">Palindrome Checker</h2>
+            
+            <div class="mb-3 text-start">
+                <label class="form-label fw-bold">Enter a word:</label>
+                <input type="text" id="userString" class="form-control" placeholder="e.g. racecar, level" required>
+            </div>
+            
+            <button class="btn btn-primary w-100 fw-bold mb-4" onclick="checkPalindrome()">Check Word</button>
+
+            <!-- Display Area -->
+            <h4 id="resultText" class="fw-bold border p-2" style="display: none;"></h4>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkPalindrome() {
+        let rawInput = document.getElementById('userString').value;
+        let resultBox = document.getElementById('resultText');
+
+        if (rawInput.trim() === "") {
+            alert("Please enter a word!");
+            return;
+        }
+
+        // 1. The Trap Avoidance: Convert to lowercase
+        // JavaScript is case-sensitive. "Racecar" would fail because "R" != "r".
+        let cleanString = rawInput.toLowerCase();
+
+        // 2. The Cheat Code for reversing a string in JavaScript
+        // Split it into an array of letters, reverse the array, then glue it back together
+        let reversedString = cleanString.split('').reverse().join('');
+
+        // 3. The Comparison
+        if (cleanString === reversedString) {
+            resultBox.innerText = '"' + rawInput + '" IS a Palindrome!';
+            // Change text color to green
+            resultBox.className = "text-success fw-bold border p-2";
+        } else {
+            resultBox.innerText = '"' + rawInput + '" is NOT a Palindrome.';
+            // Change text color to red
+            resultBox.className = "text-danger fw-bold border p-2";
+        }
+
+        resultBox.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
